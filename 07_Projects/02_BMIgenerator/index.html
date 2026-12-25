@@ -12,10 +12,12 @@
       }
       .card {
         display: inline-block;
+        justify-content: center;
+        align-items: center;
         padding: 20px;
-        border: 1px solid #ccc;
+        border: 2px solid black;
         border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
       }
       input[type="number"] {
         padding: 5px;
@@ -63,6 +65,20 @@
     const bmiform = document.getElementById("bmiForm");
     const result = document.getElementById("result");
 
-    bmiform.addEventListener
+    bmiform.addEventListener("submit", (event) => {
+
+        event.preventDefault(); // Prevent form submission and page reload
+      const weight = parseFloat(document.getElementById("weight").value);
+      const height = parseFloat(document.getElementById("height").value);
+
+      if(isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        result.textContent = "Please enter valid positive numbers for weight and height.";
+        return;
+      }
+
+      const heightInMeters = height / 100;
+        const bmi = weight / (heightInMeters * heightInMeters);
+        result.textContent = `Your BMI is ${bmi.toFixed(2)}`;
+    });
   </script>
 </html>
