@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Changer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      
+      div{
+        width: 50px;
+        height: 50px;
+        border-color: black;
+        border-style: solid;
+        border-radius: 25%;
+        display: flex;
+        justify-content: center;
+        /* align-items: center; */
+        margin: 10px auto;
+      }
+      #grey {
+        background-color: grey;
+        color: white;
+      }
+      #white {
+        background-color: white;
+        color: black;
+      }
+      #blue {
+        background-color: blue;
+        color: white;
+      }
+      #yellow {
+        background-color: yellow;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Color Scheme Switcher</h1>
+    <div class="button" id="grey"></div>
+    <div class="button" id="white"></div>
+    <div class="button" id="blue"></div>
+    <div class="button" id="yellow"></div>
+    <h3 id="text">
+      Try Clicking on one of the colors above to change the background color of
+      this page!
+    </h3>
+  </body>
+  <script>
+    const grey = document.getElementById("grey");
+    const white = document.getElementById("white");
+    const blue = document.getElementById("blue");
+    const yellow = document.getElementById("yellow");
+    const text = document.getElementById("text");
+
+    grey.addEventListener("click", () => {
+      document.body.style.backgroundColor = "grey";
+      text.style.color = "white";
+    });
+
+    white.addEventListener("click", () => {
+      document.body.style.backgroundColor = "white";
+      text.style.color = "black";
+    });
+
+    blue.addEventListener("click", () => {
+      document.body.style.backgroundColor = "blue";
+      text.style.color = "white";
+    });
+
+    yellow.addEventListener("click", () => {
+      document.body.style.backgroundColor = "yellow";
+      text.style.color = "black";
+    });
+  </script>
+</html>

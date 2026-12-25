@@ -11,17 +11,22 @@
     </ul>
 </body>
 <script>
-    const div = document.createElement('div');
-    div.className = 'bg-black';
-    div.id = Math.round(Math.random() * 10 + 1);
+    // const div = document.createElement('div');
+    // div.className = 'bg-black';
+    // div.id = Math.round(Math.random() * 10 + 1);
 
     // function
-
+    // these are not optimised way of creating elements, we can create a function to do this for us
     function addLanguage (langName) {
         const li = document.createElement('li');
         li.innerHTML = `${langName}`;
-        document.querySelector(.language);
-        appendChild(li)
+        document.querySelector('.language').appendChild(li)
     }
+    addLanguage('Python');
+    addLanguage('C++');
+
+    //lets do some optimised one
+
+    
 </script>
 </html>
